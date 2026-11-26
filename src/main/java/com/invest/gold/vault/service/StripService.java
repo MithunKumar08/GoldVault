@@ -54,8 +54,8 @@ public class StripService {
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .putMetadata("sessionId", sessionId)
-                .setSuccessUrl("http://localhost:8080/success")
-                .setCancelUrl("http://localhost:8080/failed")
+                .setSuccessUrl("http://localhost:5173/success")
+                .setCancelUrl("http://localhost:5173/failed")
                 .addLineItem(lineItem)
                 .build();
 
