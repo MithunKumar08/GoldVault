@@ -23,7 +23,7 @@ axios.interceptors.response.use(
 
 export default class ApiService {
 
-    static BASE_URL = "http://localhost:30000";
+    static BASE_URL = "http://localhost:9090";
 
     static getHeader(){
         const token = localStorage.getItem('token');

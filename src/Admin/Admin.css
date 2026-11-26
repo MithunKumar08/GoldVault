@@ -1,0 +1,533 @@
+/* ==========================================================
+   Admin page  (all classes prefixed gv-ad-)
+   ========================================================== */
+
+.gv-ad-page {
+  max-width: 980px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--text-dark);
+}
+
+/* ---------- Header ---------- */
+
+.gv-ad-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.gv-ad-head h1 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.gv-ad-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted-dark);
+}
+
+/* ---------- Totals band ---------- */
+
+.gv-ad-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: radial-gradient(circle at 20% 0%, var(--ink-soft), var(--ink) 65%);
+  color: var(--text-on-ink);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.gv-ad-total {
+  padding: 1.6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gv-ad-total + .gv-ad-total {
+  border-left: 1px solid var(--ink-line);
+}
+
+.gv-ad-total-label {
+  font-size: 0.85rem;
+  color: var(--text-muted-on-ink);
+}
+
+.gv-ad-total strong {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.gv-ad-totals-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.7rem 2rem;
+  font-size: 0.8rem;
+  color: #ff8a8a;
+  border-top: 1px solid var(--ink-line);
+}
+
+.gv-ad-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--gold-bright);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Tabs ---------- */
+
+.gv-ad-tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--sand);
+  margin-bottom: 1.5rem;
+}
+
+.gv-ad-tabs button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.6rem 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted-dark);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.gv-ad-tabs button:hover {
+  color: var(--text-dark);
+}
+
+.gv-ad-tabs button.active {
+  color: var(--text-dark);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ---------- Panel ---------- */
+
+.gv-ad-panel {
+  background: var(--white, #fff);
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  padding: 1.75rem;
+}
+
+.gv-ad-panel h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ---------- Lookup bar ---------- */
+
+.gv-ad-lookup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gv-ad-lookup-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.gv-ad-lookup-row .gv-ad-input {
+  flex: 1;
+}
+
+/* Segmented switch (Email / Mobile, Pending / Success) */
+.gv-ad-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.gv-ad-seg button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted-dark);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.gv-ad-seg button.active {
+  background: var(--ink);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.gv-ad-seg-status {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Inputs ---------- */
+
+.gv-ad-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  background: var(--white, #fff);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gv-ad-input:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
+}
+
+.gv-ad-input.has-error {
+  border-color: var(--maroon-bright);
+}
+
+.gv-ad-input > svg {
+  margin-left: 0.75rem;
+  color: var(--text-muted-dark);
+  flex-shrink: 0;
+}
+
+.gv-ad-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+
+.gv-ad-eye {
+  background: none;
+  border: none;
+  padding: 0 0.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted-dark);
+  cursor: pointer;
+}
+
+.gv-ad-eye:hover {
+  color: var(--maroon);
+}
+
+/* ---------- Form ---------- */
+
+.gv-ad-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sand);
+}
+
+.gv-ad-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gv-ad-field > span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted-dark);
+}
+
+.gv-ad-field > em {
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--maroon-bright);
+}
+
+.gv-ad-form .gv-ad-msg,
+.gv-ad-form .gv-ad-btn {
+  grid-column: 1 / -1;
+}
+
+.gv-ad-form .gv-ad-btn {
+  justify-self: start;
+}
+
+/* ---------- Buttons ---------- */
+
+.gv-ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--ink);
+  color: var(--gold-bright);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.gv-ad-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.gv-ad-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gv-ad-btn-outline {
+  background: transparent;
+  color: var(--text-dark);
+  border-color: var(--sand);
+}
+
+.gv-ad-btn-outline:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 1;
+}
+
+.gv-ad-btn:focus-visible,
+.gv-ad-tabs button:focus-visible,
+.gv-ad-seg button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Messages ---------- */
+
+.gv-ad-msg {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.gv-ad-msg.error {
+  background: rgba(176, 42, 55, 0.08);
+  color: var(--maroon-bright);
+}
+
+.gv-ad-msg.success {
+  background: rgba(46, 160, 67, 0.12);
+  color: #1e7a34;
+}
+
+.gv-ad-empty {
+  margin: 1rem 0 0;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted-dark);
+  border: 1px dashed var(--sand);
+  border-radius: 8px;
+}
+
+/* ---------- Wallet result ---------- */
+
+.gv-ad-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--ink);
+  border-radius: 8px;
+  color: var(--text-on-ink);
+}
+
+.gv-ad-result-name {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.gv-ad-result-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted-on-ink);
+}
+
+.gv-ad-result-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.gv-ad-result-amount span {
+  font-size: 0.8rem;
+  color: var(--text-muted-on-ink);
+}
+
+.gv-ad-result-amount strong {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* ---------- Transactions table ---------- */
+
+.gv-ad-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+}
+
+.gv-ad-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.gv-ad-table th,
+.gv-ad-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gv-ad-table thead th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted-dark);
+  background: rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid var(--sand);
+}
+
+.gv-ad-table tbody tr + tr td {
+  border-top: 1px solid var(--sand);
+}
+
+.gv-ad-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gv-ad-pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.gv-ad-pill.pending {
+  background: rgba(198, 161, 91, 0.2);
+  color: #8a6420;
+}
+
+.gv-ad-pill.success {
+  background: rgba(46, 160, 67, 0.15);
+  color: #1e7a34;
+}
+
+/* ---------- Pager ---------- */
+
+.gv-ad-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.825rem;
+  color: var(--text-muted-dark);
+}
+
+.gv-ad-pager > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gv-ad-pager .gv-ad-btn {
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .gv-ad-page {
+    padding: 0 1rem 2rem;
+  }
+
+  .gv-ad-totals {
+    grid-template-columns: 1fr;
+  }
+
+  .gv-ad-total + .gv-ad-total {
+    border-left: none;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .gv-ad-total {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .gv-ad-total strong {
+    font-size: 2rem;
+  }
+
+  .gv-ad-panel {
+    padding: 1.25rem;
+  }
+
+  .gv-ad-form {
+    grid-template-columns: 1fr;
+  }
+
+  .gv-ad-lookup-row {
+    flex-direction: column;
+  }
+
+  .gv-ad-tabs {
+    gap: 1.1rem;
+    overflow-x: auto;
+  }
+
+  .gv-ad-result-amount {
+    align-items: flex-start;
+  }
+}

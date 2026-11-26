@@ -15,6 +15,8 @@ import ApiService from "./APIService/ApiService";
 import PaymentSuccess from "./invest/PaymentSuccess";
 import PaymentFailed from "./invest/PaymentFailure";
 import RegistrationPage from "./registration/RegistrationPage"
+import EditProfile from "./Navbar/EditProfile";
+import AdminPage from "./Admin/Admin";
 import "./App.css";
 
 
@@ -64,6 +66,8 @@ function App() {
           element={<RegistrationPage />}
         />
 
+         
+
         {/* Protected */}
         <Route element={<ProtectedRoute />}>
 
@@ -92,6 +96,16 @@ function App() {
             <Route 
             path="/failed"
             element={<PaymentFailed />}
+            />
+
+            <Route 
+            path="/editprofile"
+            element={<EditProfile />}
+            />
+
+            <Route
+              path="/admin"
+              element={<AdminPage />}
             />
 
           </Route>
