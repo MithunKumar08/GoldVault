@@ -85,6 +85,14 @@
   color: var(--gold-bright);
 }
 
+/* ---------- Avatar + dropdown ---------- */
+
+.gv-avatar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .gv-avatar {
   width: 2rem;
   height: 2rem;
@@ -97,4 +105,50 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.gv-avatar:hover {
+  box-shadow: 0 0 0 2px var(--gold-bright);
+}
+
+/* Invisible padding-top bridges the gap so the menu
+   doesn't close when moving the mouse from avatar to menu */
+.gv-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 0.5rem;
+  min-width: 160px;
+  z-index: 1000;
+}
+
+.gv-menu-inner {
+  background: var(--ink);
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.35rem 0;
+  overflow: hidden;
+}
+
+.gv-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted-on-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.gv-menu button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-bright);
 }
