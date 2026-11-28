@@ -22,7 +22,6 @@ export default function EditProfile() {
 
   const [profile, setProfile] = useState({ userName: "", emailId: "", mobileNo: "" });
   const [passwords, setPasswords] = useState({
-    currentPassword: "",
     newPassword: "",
     confirmPassword: "",
   });
@@ -42,7 +41,7 @@ export default function EditProfile() {
         const res = await ApiService.getDashData();
         setProfile({
           userName: res.userName || "",
-          emailId: res.emailId || "",
+          emailId: res.userEmail || "",
           mobileNo: res.mobileNo || "",
         });
       } catch (err) {
@@ -70,9 +69,6 @@ export default function EditProfile() {
     if (!profile.userName.trim()) errors.userName = "User Name is required.";
     else if (!USERNAME_REGEX.test(profile.userName)) errors.userName = USERNAME_MSG;
 
-    if (!profile.emailId.trim()) errors.emailId = "Email is required.";
-    else if (!EMAIL_REGEX.test(profile.emailId)) errors.emailId = "Please enter a valid email address.";
-
     if (!profile.mobileNo.trim()) errors.mobileNo = "Mobile number is required.";
     else if (!MOBILE_REGEX.test(profile.mobileNo)) errors.mobileNo = MOBILE_MSG;
 
@@ -83,12 +79,11 @@ export default function EditProfile() {
   const validatePassword = () => {
     const errors = {};
 
-    if (!passwords.currentPassword) errors.currentPassword = "Current password is required.";
+    //if (!passwords.currentPassword) errors.currentPassword = "Current password is required.";
 
     if (!passwords.newPassword) errors.newPassword = "New password is required.";
     else if (!PASSWORD_REGEX.test(passwords.newPassword)) errors.newPassword = PASSWORD_MSG;
-    else if (passwords.newPassword === passwords.currentPassword)
-      errors.newPassword = "New password must be different from the current password.";
+    
 
     if (!passwords.confirmPassword) errors.confirmPassword = "Please confirm your new password.";
     else if (passwords.newPassword !== passwords.confirmPassword)
@@ -105,9 +100,8 @@ export default function EditProfile() {
     setSavingProfile(true);
     try {
       await ApiService.updateProfile({
-        userName: profile.userName.trim(),
-        emailId: profile.emailId.trim(),
-        mobileNo: profile.mobileNo.trim(),
+        userName: profile.userName,
+        mobileNo: profile.mobileNo,
       });
       setProfileMsg({ type: "success", text: "Profile updated successfully." });
     } catch (err) {
@@ -131,11 +125,10 @@ export default function EditProfile() {
     setSavingPassword(true);
     try {
       await ApiService.changePassword({
-        currentPassword: passwords.currentPassword,
         newPassword: passwords.newPassword,
       });
       setPasswordMsg({ type: "success", text: "Password changed successfully." });
-      setPasswords({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      setPasswords({ newPassword: "", confirmPassword: "" });
     } catch (err) {
       setPasswordMsg({
         type: "error",
@@ -209,9 +202,9 @@ export default function EditProfile() {
             <input
               type="email"
               value={profile.emailId}
-              onChange={(e) => handleProfileChange("emailId", e.target.value)}
               placeholder="you@example.com"
               autoComplete="email"
+              readOnly
               className={profileErrors.emailId ? "has-error" : ""}
             />
           </div>
@@ -246,7 +239,6 @@ export default function EditProfile() {
       <form className="gv-ep-card" onSubmit={handlePasswordSubmit} noValidate>
         <h2>Change password</h2>
 
-        {PasswordField({ label: "Current Password", name: "currentPassword", showKey: "current", autoComplete: "current-password" })}
         {PasswordField({ label: "New Password", name: "newPassword", showKey: "new", autoComplete: "new-password" })}
         {PasswordField({ label: "Confirm New Password", name: "confirmPassword", showKey: "confirm", autoComplete: "new-password" })}
 

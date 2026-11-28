@@ -85,5 +85,57 @@ export default class ApiService {
         console.log("Dash Data : ",dashData.data)
         return dashData.data;
     }
+
+    static async updateProfile(updateProfileRequest){
+        console.log("Update Profile Request : ",updateProfileRequest)
+        const response = await axios.put(`${this.BASE_URL}/auth/v1/updateProfile`,updateProfileRequest,{headers : this.getHeader()})
+        console.log("Update Profile Response : ",response)
+        return response.data;
+    }
+
+    static async changePassword(newPassword){
+        const response = await axios.put(`${this.BASE_URL}/auth/v1/updatePassword`,newPassword,{headers : this.getHeader()})
+        console.log("Update Password Response : ",response)
+        return response.data;
+    }
+
+    static async getRoleFromToken(){
+        const response = await axios.get(`${this.BASE_URL}/auth/v1/getRole`,{headers : this.getHeader()})
+        console.log("Get Role Response : ",response.data)
+        return response.data;
+    }
   
+    static async getAdminDash(){
+        const response = await axios.get(`${this.BASE_URL}/gold/v1/getAdminDash`,{headers : this.getHeader()})
+        console.log("Admin Dash Response : ",response)
+        return response.data;
+    }
+
+    static async adminGetUser(identifier){
+        const response = await axios.get(`${this.BASE_URL}/auth/v1/adminGetUser`,
+            {headers : this.getHeader(),
+                params: {
+                    [Object.keys(identifier)[0]]: identifier[Object.keys(identifier)[0]]
+                }
+        })
+        console.log("Admin Get User Response : ",response)
+        return response.data;
+    }
+
+    static async adminUpdateUser(userId, updateRequest){
+        const response = await axios.put(`${this.BASE_URL}/auth/v1/adminUpdateUser/${userId}`,updateRequest,{headers : this.getHeader()})
+        console.log("Admin Update User Response : ",response)
+        return response.data;
+    }
+
+    static async calculateWalletAmount(identifier){
+        const response = await axios.put(`${this.BASE_URL}/auth/v1/calculateWalletAmt`,null,
+            {headers : this.getHeader(),
+                params: {
+                    [Object.keys(identifier)[0]]: identifier[Object.keys(identifier)[0]]
+                }
+        })
+        console.log("After Wallet Amount Calculation: ",response)
+        return response.data;
+    }calculateWalletAmount
 }

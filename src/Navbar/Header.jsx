@@ -7,6 +7,7 @@ import ApiService from '../APIService/ApiService';
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [firstChar, setFirstChar] = useState("");
   const menuRef = useRef(null);
   const navigate = useNavigate();
@@ -48,6 +49,14 @@ const Header = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  //isAdmin Check
+  useEffect(() => {
+    const checkAdmin = localStorage.getItem('role')
+    if(checkAdmin === 'ADMIN') {
+      setIsAdmin(true)
+    }
+  }, []);
+
   return (
     <nav className="gv-topbar">
       <div className="gv-login-brand">
@@ -60,6 +69,7 @@ const Header = () => {
           <li><NavLink to="/dashboard" className={({ isActive }) => (isActive ? "active" : "")}>Dashboard</NavLink></li>
           <li><NavLink to="/invest" className={({ isActive }) => (isActive ? "active" : "")}>Invest</NavLink></li>
           <li><NavLink to="/transaction" className={({ isActive }) => (isActive ? "active" : "")}>Transactions</NavLink></li>
+          {isAdmin && <li><NavLink to="/admin" className={({ isActive }) => (isActive ? "active" : "")}>Admin</NavLink></li>}
         </ul>
       </div>
 

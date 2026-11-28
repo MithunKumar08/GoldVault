@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Mail, Phone, Lock, Eye, EyeOff, User, Download, Search } from "lucide-react";
 import * as XLSX from "xlsx"; // npm install xlsx
+import { jwtDecode } from "jwt-decode";
 import "../theme.css";
 import "../Admin/Admin.css";
 import ApiService from "../APIService/ApiService";
@@ -94,7 +95,14 @@ export default function AdminPage() {
 
   /* ---- Guard: only admins ---- */
   useEffect(() => {
-    if (localStorage.getItem("role") !== ADMIN_ROLE) navigate("/dashboard", { replace: true });
+    const getRoleFromToken = async () => {
+    const userRole = await ApiService.getRoleFromToken();
+    
+    if (userRole !== ADMIN_ROLE) navigate("/dashboard", { replace: true });
+
+    }
+
+    getRoleFromToken();
   }, [navigate]);
 
   /* ---- Stats ---- */
@@ -104,11 +112,12 @@ export default function AdminPage() {
   const loadStats = useCallback(async () => {
     try {
       setStatsError("");
-      const res = await ApiService.getAdminStats(); // { totalCustomers, totalInvestment }
-      setStats({ totalCustomers: res.totalCustomers, totalInvestment: res.totalInvestment });
+      const response = await ApiService.getAdminDash(); // { totalCustomers, totalInvestment }
+      setStats({ totalCustomers: response.customerCount, totalInvestment: response.totalInvestment });
     } catch (err) {
       setStatsError(apiError(err, "Could not load totals."));
     }
+
   }, []);
 
   useEffect(() => {
@@ -186,9 +195,10 @@ export default function AdminPage() {
       const res = await ApiService.adminGetUser(identifier);
       setEditedUser({
         userId: res.userId,
-        userName: res.userName || "",
+        userName: res.username || "",
         emailId: res.emailId || "",
         mobileNo: res.mobileNo || "",
+        role: res.role || "",
       });
     } catch (err) {
       setEditError(apiError(err, "No user found with those details."));
@@ -234,8 +244,12 @@ export default function AdminPage() {
         userName: editedUser.userName.trim(),
         emailId: editedUser.emailId.trim(),
         mobileNo: editedUser.mobileNo.trim(),
+        role: editedUser.role.trim(),
       };
       if (newPassword) payload.password = newPassword;
+      if(!newPassword) payload.password = null;
+
+      console.log("Updating user with payload:", payload);
       await ApiService.adminUpdateUser(editedUser.userId, payload);
       setNewPassword("");
       setSaveMsg({ type: "success", text: "User updated." });
@@ -445,6 +459,17 @@ export default function AdminPage() {
                   />
                 </div>
                 {fieldErrors.mobileNo && <em>{fieldErrors.mobileNo}</em>}
+              </label>
+
+              <label className="gv-ad-field">
+                <span>ROLE</span>
+                <div className={`gv-ad-input ${fieldErrors.role ? "has-error" : ""}`}>
+                <select id="role" value={editedUser.role} onChange={(e) => changeField("role", e.target.value)}>
+                  <option value="CUSTOMER">CUSTOMER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>  
+                </div>
+                {fieldErrors.role && <em>{fieldErrors.role}</em>}
               </label>
 
               <label className="gv-ad-field">
