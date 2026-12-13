@@ -22,13 +22,13 @@ pipeline {
 
     stages {
         stage ('Checkout') {
-            step{
+            steps{
                 checkout scm
             }
         }
 
         stage ('Verify Tools'){
-            step{
+            steps{
                 bat "node --version"
                 bat "npm --version"
                 bat "aws --version"
@@ -36,19 +36,19 @@ pipeline {
         }
 
         stage ('Install Dependencies'){
-            step{
+            steps{
                 bat "npm ci"
             }
         }
 
         stage ('Build React App'){
-            step{
+            steps{
                 bat "npm build"
             }
         }
 
         stage ('Verify S3 Bucket'){
-            step{
+            steps{
                 bat '''aws s3api head-bucket --bucket %S3_BUCKET% --endpoint-url %AWS_ENDPOINT_URL%'''
             }
         }
