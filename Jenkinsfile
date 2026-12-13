@@ -2,6 +2,10 @@ pipeline {
 
     agent any
 
+    tools {
+        nodejs 'Node20' // Must match the exact Name in Manage Jenkins -> Tools
+    }
+
     options {
         timestamps()
         disableConcurrentBuilds()
