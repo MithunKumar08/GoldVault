@@ -21,7 +21,8 @@ pipeline {
 
         S3_BUCKET = 'goldvault-local-frontend'
 
-        WEBSITE_URL = 'http://goldvault-local-frontend.s3-website-ap-south-1.host.docker.internal:4566'
+        WEBSITE_HOST = 'goldvault-local-frontend.s3-website-ap-south-1.localhost'
+        WEBSITE_URL = 'http://goldvault-local-frontend.s3-website-ap-south-1.localhost:4566'
     }
 
     stages {
@@ -78,7 +79,8 @@ pipeline {
 
                 sh '''
                     curl --fail --silent --show-error \
-                    "$WEBSITE_URL/"
+                    -H "Host: $WEBSITE_HOST:4566" \
+                    "$AWS_ENDPOINT_URL/"
                 '''
             }
         }
