@@ -13,7 +13,7 @@ pipeline {
     }
 
     environment {
-        AWS_ENDPOINT_URL = 'http://localhost:4566'
+        AWS_ENDPOINT_URL = 'http://host.docker.internal:4566'
         AWS_DEFAULT_REGION = 'ap-south-1'
 
         AWS_ACCESS_KEY_ID = 'test'
@@ -21,7 +21,7 @@ pipeline {
 
         S3_BUCKET = 'goldvault-local-frontend'
 
-        WEBSITE_URL = 'http://goldvault-local-frontend.s3-website-ap-south-1.localhost:4566'
+        WEBSITE_URL = 'http://goldvault-local-frontend.s3-website-ap-south-1.host.docker.internal:4566'
     }
 
     stages {
